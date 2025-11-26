@@ -28,6 +28,8 @@
 #include <isl/set.h>
 
 #include "loop-analysis/point-set-isl.hpp"
+#include <cassert>
+#define ASSERT(args...) assert(args)
 
 std::mutex ISLPointSet::mutex;
 std::unordered_map<pthread_t, isl_ctx*> ISLPointSet::contexts;
