@@ -45,6 +45,8 @@ else:
     env.Append(CCFLAGS = ["-fPIC", '-g', '-O3', '-flto'])
     
 env.Append(CCFLAGS = ['-Werror', '-Wall', '-Wextra', '-std=c++17', '-pthread'])
+# Suppress missing-field-initializers warning from ISL C++ headers
+env.Append(CCFLAGS = ['-Wno-missing-field-initializers'])
 
 if GetOption('clang'):
   env.Append(CCFLAGS = ['-ferror-limit=1'])
