@@ -225,10 +225,10 @@ void ISLPointSet::Translate(const Point& p)
   assert(false);
 }
 
-void ISLPointSet::Print(std::ostream& out = std::cout) const
-{
-  (void) out;
+void ISLPointSet::Print(std::ostream &out) const {
+  (void)out;
   mutex.lock();
-  consoles.at(pthread_self()) = isl_printer_print_set(consoles.at(pthread_self()), set_);
+  consoles.at(pthread_self()) =
+      isl_printer_print_set(consoles.at(pthread_self()), set_);
   mutex.unlock();
 }
